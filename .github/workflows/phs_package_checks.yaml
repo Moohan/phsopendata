@@ -1,28 +1,21 @@
+name: PHS checks (fork test)
 on:
-  push:
-    branches: [main, master]
   pull_request:
-  merge_group:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [master]
   workflow_dispatch:
 
-name: phs_package_checks.yaml
-
-permissions: 
-  contents: read
-  pull-requests: read
-  statuses: read
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: write
 
 jobs:
-  PHS-package-checks:
-    uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks.yaml@v3.3.0
+  checks:
+    uses: Moohan/actions-phs/.github/workflows/phs_package_checks.yaml@579722b571b5e41066c3695e360df19bc8c6e707
     with:
-      limit_parallel: true
+      style: styler
       lint: true
       lint_changed_files_only: true
       lint_error_on_lint: false
-      style: air
-    permissions: 
-      contents: write
-      pull-requests: write
-      statuses: write
-    secrets: inherit
+      limit_parallel: true
