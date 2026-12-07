@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   checks:
-    uses: Moohan/actions-phs/.github/workflows/phs_package_checks.yaml@579722b571b5e41066c3695e360df19bc8c6e707
+    uses: Public-Health-Scotland/actions/.github/workflows/phs_package_checks.yaml@51a8945652998bd5f9d24bfe37f2395483b5582f
     with:
       style: styler
       lint: true
